@@ -1,0 +1,79 @@
+project:
+  name: "Water Waste Collecting Robot"
+  log_level: "INFO"
+
+hardware:
+  # Keep false for all initial testing. Set true only after the safety checklist.
+  enable_motors: false
+  gpio_backend: "mock"  # Change to "rpi" on Raspberry Pi after wiring verification.
+  camera_backend: "opencv"  # "picamera2" or "opencv"
+  camera_index: 0
+  gps_port: "/dev/serial0"
+  gps_baudrate: 9600
+
+model:
+  path: "models/best.onnx"
+  input_width: 640
+  input_height: 640
+  confidence_threshold: 0.45
+  iou_threshold: 0.45
+  # This order MUST match the class order used when exporting your trained model.
+  class_names:
+    - "cardboard_waste"
+    - "electronic_waste"
+    - "medical_waste"
+    - "organic_waste"
+    - "plastic_waste"
+    - "rubber_waste"
+    - "Human"
+
+gpio_bcm:
+  # EXAMPLE ONLY. Verify against your actual wiring before enabling motors.
+  ultrasonic:
+    left_trigger: 5
+    left_echo: 6
+    right_trigger: 13
+    right_echo: 19
+    bin_trigger: 26
+    bin_echo: 21
+  motor:
+    left_rpwm: 12
+    left_lpwm: 16
+    left_ren: 20
+    left_len: 25
+    right_rpwm: 18
+    right_lpwm: 23
+    right_ren: 24
+    right_len: 27
+    conveyor_rpwm: 17
+    conveyor_lpwm: 22
+    conveyor_ren: 10
+    conveyor_len: 9
+
+sensors:
+  ultrasonic_timeout_s: 0.03
+  obstacle_stop_cm: 45.0
+  bin_full_distance_cm: 8.0
+  # A reduction in measured clearance by this amount is treated as new waste
+  # entering the bin. Calibrate for sensor position and bin geometry.
+  bin_collection_delta_cm: 2.0
+  sensor_filter_samples: 3
+
+control:
+  loop_hz: 5
+  max_motor_speed: 0.35
+  target_center_tolerance: 0.15
+  target_lost_timeout_s: 2.0
+  collection_timeout_s: 12.0
+  gps_min_movement_m: 1.5
+  waypoint_radius_m: 3.0
+  return_to_start_when_bin_full: true
+  # Define start and destination after obtaining actual GPS coordinates.
+  start_waypoint:
+    name: "START"
+    latitude: 18.5204
+    longitude: 73.8567
+  waypoints:
+    - name: "DESTINATION_1"
+      latitude: 18.5208
+      longitude: 73.8572

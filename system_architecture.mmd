@@ -1,0 +1,14 @@
+flowchart TD
+    CAM[Camera] --> DET[YOLO ONNX Detector]
+    DET --> CTRL[Robot State Controller]
+    UL1[Left JSN-SR04T] --> CTRL
+    UL2[Right JSN-SR04T] --> CTRL
+    BIN[Bin-Level JSN-SR04T] --> CTRL
+    GPS[NEO-6M GPS] --> NAV[GPS Position / Waypoint Helpers]
+    NAV --> CTRL
+    CTRL --> L[BTS7960 Left Drive]
+    CTRL --> R[BTS7960 Right Drive]
+    CTRL --> C[BTS7960 Conveyor]
+    PI[Raspberry Pi 4B] --- DET
+    PI --- CTRL
+    PI --- NAV

@@ -1,0 +1,10 @@
+[
+  "tests/test_config.py::test_load_config",
+  "tests/test_controller.py::test_human_detection_stops_all",
+  "tests/test_controller.py::test_no_target_stops_and_searches",
+  "tests/test_controller.py::test_obstacle_stops_all",
+  "tests/test_navigation.py::test_angle_wrap",
+  "tests/test_navigation.py::test_bearing_north",
+  "tests/test_navigation.py::test_haversine_same_point",
+  "tests/test_ultrasonic.py::test_distance_filter_median"
+]
